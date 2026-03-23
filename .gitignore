@@ -1,0 +1,19 @@
+# Node.js dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Operating System files
+.DS_Store
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Environment variables
+.env
+
+# Git files
+.git
