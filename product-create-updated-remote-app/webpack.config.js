@@ -4,7 +4,6 @@ module.exports = withModuleFederationPlugin({
   name: 'productCreateUpdateMFE',
   filename: 'remoteEntry.js',
   exposes: {
-    './ProductFormModule': './src/app/app.module.ts',
     './ProductFormComponent': './src/app/product-form/product-form.component.ts',
   },
   shared: {

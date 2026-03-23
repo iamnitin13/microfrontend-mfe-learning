@@ -4,7 +4,6 @@ module.exports = withModuleFederationPlugin({
   name: 'productListingMFE',
   filename: 'remoteEntry.js',
   exposes: {
-    './ProductListingModule': './src/app/app.module.ts',
     './ProductListingComponent': './src/app/product-listing/product-listing.component.ts',
   },
   shared: {

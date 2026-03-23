@@ -4,7 +4,6 @@ module.exports = withModuleFederationPlugin({
   name: 'footerMFE',
   filename: 'remoteEntry.js',
   exposes: {
-    './FooterModule': './src/app/app.module.ts',
     './FooterComponent': './src/app/footer/footer.component.ts',
   },
   shared: {

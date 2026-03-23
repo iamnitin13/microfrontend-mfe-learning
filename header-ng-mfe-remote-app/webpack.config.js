@@ -4,7 +4,6 @@ module.exports = withModuleFederationPlugin({
   name: 'headerMFE',
   filename: 'remoteEntry.js',
   exposes: {
-    './HeaderModule': './src/app/app.module.ts',
     './HeaderComponent': './src/app/header/header.component.ts',
   },
   shared: {
