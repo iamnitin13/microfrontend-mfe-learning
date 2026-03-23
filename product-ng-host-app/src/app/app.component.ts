@@ -2,6 +2,7 @@ import { Component, AfterViewInit, ViewChild, ViewContainerRef, ComponentRef } f
 import { loadRemoteModule } from '@angular-architects/module-federation';
 
 @Component({
+  standalone: false,
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']

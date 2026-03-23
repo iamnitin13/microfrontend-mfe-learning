@@ -3,6 +3,7 @@ import { Product } from '../models/product.model';
 import { INITIAL_PRODUCTS } from '../constants/products.constant';
 
 @Component({
+  standalone: false,
   selector: 'app-product-listing',
   templateUrl: './product-listing.component.html',
   styleUrls: ['./product-listing.component.scss']

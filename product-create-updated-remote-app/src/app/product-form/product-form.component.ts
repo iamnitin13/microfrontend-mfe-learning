@@ -9,6 +9,7 @@ export interface Product {
 }
 
 @Component({
+  standalone: false,
   selector: 'app-product-form',
   templateUrl: './product-form.component.html',
   styleUrls: ['./product-form.component.scss']
