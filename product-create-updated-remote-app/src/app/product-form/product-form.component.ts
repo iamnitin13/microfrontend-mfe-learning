@@ -1,5 +1,6 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+
 
 export interface Product {
   id: number;
@@ -9,18 +10,20 @@ export interface Product {
 }
 
 @Component({
-  standalone: false,
-  selector: 'app-product-form',
-  templateUrl: './product-form.component.html',
-  styleUrls: ['./product-form.component.scss']
+    selector: 'app-product-form',
+    templateUrl: './product-form.component.html',
+    styleUrls: ['./product-form.component.scss'],
+    imports: [ReactiveFormsModule]
 })
 export class ProductFormComponent implements OnInit, OnDestroy {
+  private fb = inject(FormBuilder);
+
   productForm: FormGroup;
   isEditMode: boolean = false;
   currentProductId: number | null = null;
   private editProductListener?: (event: Event) => void;
 
-  constructor(private fb: FormBuilder) {
+  constructor() {
     this.productForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
       description: ['', [Validators.required, Validators.minLength(10)]],

@@ -1,17 +1,16 @@
-import { Component, AfterViewInit, ViewChild, ViewContainerRef, ComponentRef } from '@angular/core';
+import { Component, AfterViewInit, ViewContainerRef, ComponentRef, viewChild } from '@angular/core';
 import { loadRemoteModule } from '@angular-architects/module-federation';
 
 @Component({
-  standalone: false,
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements AfterViewInit {
-  @ViewChild('headerContainer', { read: ViewContainerRef }) headerContainer!: ViewContainerRef;
-  @ViewChild('footerContainer', { read: ViewContainerRef }) footerContainer!: ViewContainerRef;
-  @ViewChild('productListingContainer', { read: ViewContainerRef }) productListingContainer!: ViewContainerRef;
-  @ViewChild('productFormContainer', { read: ViewContainerRef }) productFormContainer!: ViewContainerRef;
+  readonly headerContainer = viewChild.required('headerContainer', { read: ViewContainerRef });
+  readonly footerContainer = viewChild.required('footerContainer', { read: ViewContainerRef });
+  readonly productListingContainer = viewChild.required('productListingContainer', { read: ViewContainerRef });
+  readonly productFormContainer = viewChild.required('productFormContainer', { read: ViewContainerRef });
 
   ngAfterViewInit(): void {
     this.loadHeaderComponent();
@@ -27,7 +26,7 @@ export class AppComponent implements AfterViewInit {
         remoteEntry: 'http://localhost:4201/remoteEntry.js',
         exposedModule: './HeaderComponent'
       });
-      const componentRef = this.headerContainer.createComponent(module.HeaderComponent);
+      const componentRef = this.headerContainer().createComponent(module.HeaderComponent);
     } catch (error) {
       console.error('Error loading header component:', error);
     }
@@ -40,7 +39,7 @@ export class AppComponent implements AfterViewInit {
         remoteEntry: 'http://localhost:4203/remoteEntry.js',
         exposedModule: './FooterComponent'
       });
-      const componentRef = this.footerContainer.createComponent(module.FooterComponent);
+      const componentRef = this.footerContainer().createComponent(module.FooterComponent);
     } catch (error) {
       console.error('Error loading footer component:', error);
     }
@@ -53,7 +52,7 @@ export class AppComponent implements AfterViewInit {
         remoteEntry: 'http://localhost:4202/remoteEntry.js',
         exposedModule: './ProductListingComponent'
       });
-      const componentRef = this.productListingContainer.createComponent(module.ProductListingComponent);
+      const componentRef = this.productListingContainer().createComponent(module.ProductListingComponent);
     } catch (error) {
       console.error('Error loading product listing component:', error);
     }
@@ -66,7 +65,7 @@ export class AppComponent implements AfterViewInit {
         remoteEntry: 'http://localhost:4204/remoteEntry.js',
         exposedModule: './ProductFormComponent'
       });
-      const componentRef = this.productFormContainer.createComponent(module.ProductFormComponent);
+      const componentRef = this.productFormContainer().createComponent(module.ProductFormComponent);
     } catch (error) {
       console.error('Error loading product form component:', error);
     }

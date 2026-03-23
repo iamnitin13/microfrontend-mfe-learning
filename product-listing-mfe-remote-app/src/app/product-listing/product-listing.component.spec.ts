@@ -8,8 +8,8 @@ describe('ProductListingComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ProductListingComponent]
-    });
+    imports: [ProductListingComponent]
+});
     fixture = TestBed.createComponent(ProductListingComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
